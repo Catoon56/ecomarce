@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechConnect Tanzania - Electronics Delivered Nationwide</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-plug"></i>
+                    <span>TechConnect</span>
+                </a>
+
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+
+                <nav class="nav" id="nav">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="#categories">Categories</a>
+                    <a href="#stores">Stores</a>
+                </nav>
+
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Search products..." id="searchInput">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="user-menu">
+                        <button class="auth-btn" id="authBtn">
+                            <i class="fas fa-user"></i>
+                            <span>Account</span>
+                        </button>
+                    </div>
+                    <button class="cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">Products</a>
+        <a href="#categories">Categories</a>
+        <a href="#stores">Stores</a>
+        <div class="mobile-auth">
+            <a href="auth.html?type=buyer" class="btn btn-outline">Sign In as Buyer</a>
+            <a href="auth.html?type=seller" class="btn">Register Store</a>
+        </div>
+    </div>
+
+    <!-- Floating Cart -->
+    <div class="floating-cart" id="floatingCart">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Your cart is empty</p>
+                <a href="products.html" class="btn">Shop Now</a>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">TZS 0</span>
+            </div>
+            <a href="checkout.html" class="btn btn-primary btn-block" id="checkoutBtn">Proceed to Checkout</a>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <button class="close-auth" id="closeAuth">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2>Welcome to TechConnect</h2>
+            <div class="auth-options">
+                <div class="auth-option">
+                    <i class="fas fa-shopping-bag"></i>
+                    <h3>I'm a Buyer</h3>
+                    <p>Shop electronics with nationwide delivery</p>
+                    <a href="auth.html?type=buyer" class="btn btn-outline">Sign In as Buyer</a>
+                </div>
+                <div class="auth-option">
+                    <i class="fas fa-store"></i>
+                    <h3>I'm a Seller</h3>
+                    <p>Sell your products across Tanzania</p>
+                    <a href="auth.html?type=seller" class="btn">Register Store</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Electronics Delivered Across Tanzania</h1>
+            <p>Shop from trusted electronics stores nationwide with guaranteed delivery to your doorstep</p>
+            <div class="hero-buttons">
+                <a href="products.html" class="btn">Shop Now</a>
+                <a href="auth.html?type=seller" class="btn btn-light">Sell With Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2>Popular Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="window.location.href='products.html?category=phones'">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Phones & Tablets</span>
+                </div>
+                <div class="category-card" onclick="window.location.href='products.html?category=laptops'">
+                    <i class="fas fa-laptop"></i>
+                    <span>Laptops & Computers</span>
+                </div>
+                <div class="category-card" onclick="window.location.href='products.html?category=tv'">
+                    <i class="fas fa-tv"></i>
+                    <span>TV & Audio</span>
+                </div>
+                <div class="category-card" onclick="window.location.href='products.html?category=cameras'">
+                    <i class="fas fa-camera"></i>
+                    <span>Cameras</span>
+                </div>
+                <div class="category-card" onclick="window.location.href='products.html?category=gaming'">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Gaming</span>
+                </div>
+                <div class="category-card" onclick="window.location.href='products.html?category=appliances'">
+                    <i class="fas fa-home"></i>
+                    <span>Home Appliances</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Products</h2>
+                <a href="products.html" class="view-all">View All Products →</a>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How TechConnect Works</h2>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-search"></i>
+                    <h3>Browse Products</h3>
+                    <p>Explore electronics from verified stores across Tanzania</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Add to Cart</h3>
+                    <p>Select your items and add them to your shopping cart</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-truck"></i>
+                    <h3>We Deliver</h3>
+                    <p>Our agents pick up and deliver to your location</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <i class="fas fa-box-open"></i>
+                    <h3>Receive & Enjoy</h3>
+                    <p>Get your electronics and enjoy your purchase</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="about">
+        <div class="container">
+            <h2>Why Choose TechConnect?</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Nationwide Delivery</h3>
+                    <p>We deliver to all regions of Tanzania with our trusted agent network</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Verified Stores</h3>
+                    <p>All electronics stores are thoroughly verified for authenticity</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Secure Payments</h3>
+                    <p>Pay with M-Pesa, Tigo Pesa, Airtel Money or cash on delivery</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-headset"></i>
+                    <h3>Customer Support</h3>
+                    <p>24/7 customer support to help with your purchases</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Download -->
+    <section class="app-download">
+        <div class="container">
+            <div class="app-content">
+                <div class="app-text">
+                    <h2>Get the TechConnect App</h2>
+                    <p>Shop on the go with our mobile app. Available on iOS and Android.</p>
+                    <div class="app-buttons">
+                        <a href="#" class="app-btn">
+                            <i class="fab fa-apple"></i>
+                            <div>
+                                <span>Download on the</span>
+                                <strong>App Store</strong>
+                            </div>
+                        </a>
+                        <a href="#" class="app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <div>
+                                <span>Get it on</span>
+                                <strong>Google Play</strong>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="app-image">
+                    <img src="https://via.placeholder.com/300x600?text=Mobile+App" alt="TechConnect App">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>TechConnect</h3>
+                    <p>Your trusted electronics marketplace in Tanzania. Connecting buyers and sellers with reliable nationwide delivery.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Products</a>
+                    <a href="#categories">Categories</a>
+                    <a href="#stores">Stores</a>
+                    <a href="auth.html?type=seller">Sell on TechConnect</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <a href="#">Help Center</a>
+                    <a href="#">Shipping Policy</a>
+                    <a href="#">Returns & Refunds</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">FAQ</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Dar es Salaam, Tanzania</p>
+                    <p><i class="fas fa-phone"></i> +255 123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@techconnect.co.tz</p>
+                    <p><i class="fas fa-clock"></i> Mon-Sun: 8:00 AM - 10:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 TechConnect Tanzania. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
